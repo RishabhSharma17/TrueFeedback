@@ -6,7 +6,7 @@ import { useSession, signOut } from 'next-auth/react';
 import { User } from 'next-auth';
 import { Button } from '@/components/ui/button';
 
-function Navbar() {
+function Navbar({Auth=true}:{Auth?:boolean}) {
   const { data: session } = useSession();
   const user : User = session?.user;
 
@@ -26,8 +26,8 @@ function Navbar() {
           <Link href={`/u/${user?.username}`} className='text-lg mr-8 mt-2'>
           MessagePage
           </Link>
-          {
-            session ? (
+          {Auth && 
+            (session ? (
               <div className='mr-8 flex gap-6'>
                 <div className='mt-2 '><span className='text-xl text-blue-400'>{user.username}</span></div>
                 <Button onClick={() => signOut()} className='w-full  text-lg md:w-auto bg-slate-100 text-black' variant='outline' >Logout</Button>
@@ -42,7 +42,7 @@ function Navbar() {
                 <Button className="w-full md:w-auto border border-black rounded-lg px-3 py-1 text-lg bg-slate-100 text-black" variant='outline' >Signup</Button>
                 </Link>
               </div>
-            )
+            ))
           }
         </div>
       </div>

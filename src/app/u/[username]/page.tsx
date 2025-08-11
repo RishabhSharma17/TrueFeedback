@@ -110,7 +110,7 @@ export default function Udashboard() {
     }
 
     return(<>
-    <Navbar />
+    <Navbar Auth={false}/>
     <div className="my-8 mx-2 md:mx-8 lg:mx-auto p-6 bg-white rounded w-full max-w-6xl">
         <h1 className="text-center text-5xl mb-8 font-bold">
             Public Profile Link
