@@ -8,8 +8,10 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
+import { dbConnect } from '@/lib/dbConnected';
 
 export default function Home() {
+  dbConnect();
   return (
     <div className="flex flex-col min-h-screen">
   <main className="flex-grow flex flex-col items-center justify-center px-4 md:px-24 h-5/6 py-12 bg-gray-800 text-white">
