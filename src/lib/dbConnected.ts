@@ -19,7 +19,5 @@ export async function dbConnect(): Promise<void> {
     }
     catch(err){
         console.log("Some error occurred while connecting to database : ",err);
-
-        process.exit(1);
     }
 }
